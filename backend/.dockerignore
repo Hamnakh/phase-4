@@ -1,0 +1,13 @@
+.venv
+venv
+.pytest_cache
+__pycache__
+*.pyc
+.env.local
+.vercel
+.git
+.gitignore
+README.md
+CLAUDE.md
+tests/
+*.log

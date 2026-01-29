@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: ./infrastructure/docker/frontend/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend/public:/app/public
+      - ./frontend/src:/app/src
+    networks:
+      - todo-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ./Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://neondb_owner:npg_7yjczNuXZT0C@ep-young-scene-adruu63p-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require
+      - JWT_SECRET=your-secret-key-min-32-characters-long
+      - CORS_ORIGINS=http://localhost:3000
+    volumes:
+      - ./backend/app:/app/app
+    networks:
+      - todo-network
+
+networks:
+  todo-network:
+    driver: bridge

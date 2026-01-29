@@ -1,0 +1,12 @@
+node_modules
+.next
+.vercel
+.venv
+venv
+.env.local
+.env*.local
+*.log
+.git
+.gitignore
+README.md
+CLAUDE.md
